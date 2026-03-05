@@ -55,6 +55,8 @@ function initI18n() {
       localStorage.setItem(STORAGE_KEY, newLocale);
       setDocumentLang(newLocale);
       setPageTitle(newLocale);
+
+      window.location.reload();
     },
   };
 
