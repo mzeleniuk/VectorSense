@@ -1,31 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="apple-touch-icon" sizes="57x57" href="favicons/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="favicons/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="favicons/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="favicons/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="favicons/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="favicons/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="favicons/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="favicons/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="favicons/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
-    <link rel="manifest" href="favicons/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="favicons/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>VectorSense</title>
-    <link rel="stylesheet" href="normalize.css" />
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+  <link rel="apple-touch-icon" sizes="57x57" href="favicons/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="favicons/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="favicons/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="favicons/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="favicons/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="favicons/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="favicons/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="favicons/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicons/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+  <link rel="manifest" href="favicons/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="favicons/ms-icon-144x144.png">
+  <meta name="theme-color" content="#bcfb6c">
+
+  <title>VectorSense</title>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="normalize.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-light" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-4" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="page" x-data="oxygenScannerApp()">
+    <section class="glass-card" aria-labelledby="app-title">
+      <p class="eyebrow">VectorSense Atmosphere Console</p>
+      <h1 id="app-title">Workspace Oxygen Scan</h1>
+      <p class="subtitle">
+        Enterprise-grade atmospheric intelligence with almost suspicious confidence.
+      </p>
+
+      <div class="status-box" :class="`status-box--${phase}`" role="status" aria-live="polite" aria-atomic="true"
+        :aria-busy="phase === 'loading' ? 'true' : 'false'">
+        <template x-if="phase === 'idle'">
+          <p class="status-phase status-phase--idle" x-transition:enter="status-enter"
+            x-transition:enter-start="status-enter-start" x-transition:enter-end="status-enter-end"
+            x-transition:leave="status-leave" x-transition:leave-start="status-leave-start"
+            x-transition:leave-end="status-leave-end">Ready to measure oxygen levels in your coworking habitat.</p>
+        </template>
+
+        <template x-if="phase === 'loading'">
+          <div class="status-phase status-phase--loading" x-transition:enter="status-enter"
+            x-transition:enter-start="status-enter-start" x-transition:enter-end="status-enter-end"
+            x-transition:leave="status-leave" x-transition:leave-start="status-leave-start"
+            x-transition:leave-end="status-leave-end">
+            <div class="steps-list">
+              <template x-for="(step, i) in completedSteps" :key="i">
+                <p class="step-item step-item--done step-item--animate" :style="`--step-index: ${i}`">
+                  <span class="step-check" aria-hidden="true">✓</span>
+                  <span x-text="step"></span>
+                </p>
+              </template>
+
+              <p class="step-item step-item--active" x-show="currentStep < stepsCount">
+                <span class="step-bullet" aria-hidden="true">○</span>
+                <template x-for="(_c, i) in [activeCaption]" :key="activeCaption">
+                  <span class="caption caption-slide" x-text="activeCaption"></span>
+                </template>
+              </p>
+            </div>
+
+            <p class="muted muted-fade">Step <span x-text="currentStep"></span> of <span
+                x-text="stepsCount"></span></p>
+          </div>
+        </template>
+
+        <template x-if="phase === 'result'">
+          <div class="status-phase status-phase--result" x-transition:enter="status-enter"
+            x-transition:enter-start="status-enter-start" x-transition:enter-end="status-enter-end"
+            x-transition:leave="status-leave" x-transition:leave-start="status-leave-start"
+            x-transition:leave-end="status-leave-end">
+            <div class="steps-list steps-list--result" x-show="completedSteps.length" x-transition:enter="status-enter"
+              x-transition:enter-start="status-enter-start" x-transition:enter-end="status-enter-end"
+              x-transition:leave="status-leave" x-transition:leave-start="status-leave-start"
+              x-transition:leave-end="status-leave-end">
+              <template x-for="(step, i) in completedSteps" :key="i">
+                <p class="step-item step-item--done step-item--animate" :style="`--step-index: ${i}`">
+                  <span class="step-check" aria-hidden="true">✓</span>
+                  <span x-text="step"></span>
+                </p>
+              </template>
+            </div>
+
+            <p class="result-label result-label--animate">Estimated Oxygen Level</p>
+            <p class="result-value result-value--animate"><span x-text="resultData.oxygen"></span>%</p>
+            <p class="result-extra result-extra--animate">
+              Confidence: <span x-text="resultData.confidence"></span> |
+              CO2 proxy: <span x-text="resultData.co2"></span> ppm
+            </p>
+            <p class="result-message result-message--animate" x-text="resultData.message"></p>
+          </div>
+        </template>
+      </div>
+
+      <div class="meter-container" :class="{ 'meter-container--visible': phase === 'loading' }"
+        :aria-hidden="phase !== 'loading'">
+        <div class="meter-wrap">
+          <div class="meter-track" role="progressbar" aria-label="Measurement progress" aria-valuemin="0"
+            :aria-valuemax="stepsCount" :aria-valuenow="currentStep">
+            <div class="meter-fill" :style="`--progress:${progressPercent}%`"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="action-btn" type="button" :disabled="isRunning" @click="startMeasurement"
+          x-text="phase === 'result' ? 'Run Scan Again' : 'Measure Oxygen Now'"></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+
 </html>
