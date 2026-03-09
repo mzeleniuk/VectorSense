@@ -141,7 +141,7 @@
               <span x-text="$store.i18n.t('confidence')"></span>:
               <span x-text="resultData.confidence"></span> |
               <span x-text="$store.i18n.t('co2Proxy')"></span>:
-              <span x-text="resultData.co2"></span> ppm
+              <span x-text="resultData.co2LevelKey ? $store.i18n.t(resultData.co2LevelKey) : '--'"></span>
             </p>
 
             <p class="result-message result-message--animate" x-text="resultData.message"></p>

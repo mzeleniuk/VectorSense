@@ -1,3 +1,10 @@
+function getCo2LevelKey(ppm) {
+  if (ppm < 720) return "co2LevelFresh";
+  if (ppm < 800) return "co2LevelModerate";
+  if (ppm < 880) return "co2LevelStuffy";
+  return "co2LevelStale";
+}
+
 function getOxygenStatusKey(oxygenPercent) {
   if (oxygenPercent >= 21.0) return "oxygenStatusExcellent";
   if (oxygenPercent >= 20.7) return "oxygenStatusGreat";
@@ -15,7 +22,7 @@ function oxygenScannerApp() {
     isRunning: false,
     phase: "idle",
     progressPercent: 0,
-    resultData: { co2: "--", confidence: "--", message: "", oxygen: "--", statusKey: "" },
+    resultData: { co2LevelKey: "", confidence: "--", message: "", oxygen: "--", statusKey: "" },
     stepsCount: 5,
     get captionPool() {
       const pool = Alpine.store("i18n")?.t("captionPool");
@@ -65,7 +72,8 @@ function oxygenScannerApp() {
     finishMeasurement() {
       this.clearTimer();
 
-      const co2Value = Math.round(640 + Math.random() * 320);
+      const co2Ppm = Math.round(640 + Math.random() * 320);
+      const co2LevelKey = getCo2LevelKey(co2Ppm);
       const confidenceValue = `${Math.round(93 + Math.random() * 6)}%`;
       const messages = Alpine.store("i18n")?.t("resultMessages") || [];
       const messageList = Array.isArray(messages) ? messages : [];
@@ -74,7 +82,7 @@ function oxygenScannerApp() {
       const statusKey = getOxygenStatusKey(oxygenNum);
 
       this.resultData = {
-        co2: String(co2Value),
+        co2LevelKey,
         confidence: confidenceValue,
         message: messageList[Math.floor(Math.random() * messageList.length)] || "",
         oxygen: oxygenValue,
