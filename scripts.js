@@ -72,12 +72,19 @@ function oxygenScannerApp() {
     finishMeasurement() {
       this.clearTimer();
 
-      const co2Ppm = Math.round(640 + Math.random() * 320);
+      const co2Ppm = Math.round(700 + Math.random() * 360);
       const co2LevelKey = getCo2LevelKey(co2Ppm);
       const confidenceValue = `${Math.round(93 + Math.random() * 6)}%`;
       const messages = Alpine.store("i18n")?.t("resultMessages") || [];
       const messageList = Array.isArray(messages) ? messages : [];
-      const oxygenValue = (20.4 + Math.random() * 0.8).toFixed(1);
+      const oxygenRanges = {
+        co2LevelFresh: [21.0, 21.2],
+        co2LevelModerate: [20.6, 20.9],
+        co2LevelStuffy: [20.5, 20.5],
+        co2LevelStale: [20.4, 20.4],
+      };
+      const [minO2, maxO2] = oxygenRanges[co2LevelKey] || [20.4, 21.2];
+      const oxygenValue = (minO2 + Math.random() * (maxO2 - minO2)).toFixed(1);
       const oxygenNum = parseFloat(oxygenValue);
       const statusKey = getOxygenStatusKey(oxygenNum);
 
