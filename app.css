@@ -285,6 +285,17 @@ p {
   line-height: 1.05;
 }
 
+.result-status {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
 .result-label--animate {
   animation: result-slide-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
 }

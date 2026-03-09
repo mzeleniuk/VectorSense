@@ -133,6 +133,8 @@
 
             <p class="result-value result-value--animate">
               <span x-text="resultData.oxygen"></span>%
+              <span class="result-status" x-show="resultData.statusKey"
+                x-text="resultData.statusKey ? $store.i18n.t(resultData.statusKey) : ''"></span>
             </p>
 
             <p class="result-extra result-extra--animate">
